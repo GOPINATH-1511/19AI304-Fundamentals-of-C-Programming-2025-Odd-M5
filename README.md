@@ -38,8 +38,47 @@
   - **Step 11.2:** Print the swapped values (affects actual parameters).
 ### Step 12: 
   Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+
+void callByValue(int a, int b)
+{
+    int temp;
+    temp = a;
+    a = b;
+    b = temp;
+
+    printf("Inside Call by Value: a = %d, b = %d\n", a, b);
+}
+
+void callByReference(int *a, int *b)
+{
+    int temp;
+    temp = *a;
+    *a = *b;
+    *b = temp;
+
+    printf("Inside Call by Reference: a = %d, b = %d\n", *a, *b);
+}
+
+int main()
+{
+    int a, b;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    printf("Before swapping: a = %d, b = %d\n", a, b);
+
+    callByValue(a, b);
+    printf("After Call by Value: a = %d, b = %d\n", a, b);
+
+    callByReference(&a, &b);
+    printf("After Call by Reference: a = %d, b = %d\n", a, b);
+
+    return 0;
+}
+# Output:<img width="602" height="306" alt="Screenshot 2026-12-19 122150" src="https://github.com/user-attachments/assets/75dcbdc1-9ac4-40a5-876d-060bcd6020ff" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -76,8 +115,36 @@
  - **Step 9.2:** Otherwise, return `fibo(x - 1) + fibo(x - 2)`.  
 ### Step 10:
   Stop
-# Program:
+# Program:#include <stdio.h>
+
+int fibonacci(int n)
+{
+    if (n == 0)
+        return 0;
+    else if (n == 1)
+        return 1;
+    else
+        return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main()
+{
+    int n, i;
+
+    printf("Enter the number of terms: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci series:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", fibonacci(i));
+    }
+
+    return 0;
+}
 # Output:
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -118,8 +185,35 @@ Thus, the program was implemented and executed successfully, and the required ou
   - **Step 11.4:** Recursively call `printEvenOdd(cur + 2, limit)` to print the next number.
 ### Step 12:
   Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+
+void printNumbers(int lower, int upper)
+{
+    if (lower > upper)
+        return;
+
+    printf("%d ", lower);
+
+    printNumbers(lower + 2, upper);
+}
+
+int main()
+{
+    int lower, upper;
+
+    printf("Enter lower and upper limits: ");
+    scanf("%d %d", &lower, &upper);
+
+    if (lower % 2 != 0)
+        lower++;
+
+    printf("Even numbers are:\n");
+    printNumbers(lower, upper);
+
+    return 0;
+}
+# Output:<img width="389" height="319" alt="Screenshot 2026-12-19 122437" src="https://github.com/user-attachments/assets/22ad544a-d7b3-44bf-8145-c23973bd99f1" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -160,8 +254,41 @@ Thus, the program was implemented and executed successfully, and the required ou
   Call `free(ptr);` to release the memory allocated by `calloc()`.
 ### Step 11:
   Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, i, sum = 0;
+    int *ptr;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    ptr = (int *)calloc(n, sizeof(int));
+
+    if (ptr == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &ptr[i]);
+        sum = sum + ptr[i];
+    }
+
+    printf("Sum = %d", sum);
+
+    free(ptr);
+
+    return 0;
+}
+# Output:<img width="353" height="210" alt="Screenshot 2026-12-19 122539" src="https://github.com/user-attachments/assets/dea8d0b3-5447-42f3-9fb7-0af37c427fef" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +296,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
 # IAPR-5- Module 5 - FoC
 # Ex.No:25
-   Implement a C program that reads a set of integers into an array and displays the array elements using a user-defined function.
+  c
 # Date : 
 # Aim:
   To implement a C program that reads integers into an array and displays the elements using a user-defined function.
@@ -196,7 +323,39 @@ Thus, the program was implemented and executed successfully, and the required ou
   Return to the `main()` function after displaying the array.
 ### Step 10:
   Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+
+void display(int a[], int n)
+{
+    int i;
+
+    printf("Array elements are:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", a[i]);
+    }
+}
+
+int main()
+{
+    int a[100], n, i;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    display(a, n);
+
+    return 0;
+}
+# Output:<img width="322" height="242" alt="Screenshot 2026-12-19 122640" src="https://github.com/user-attachments/assets/d778ee45-278e-4b7d-b96b-6f21f3abb38c" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
